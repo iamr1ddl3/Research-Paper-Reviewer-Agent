@@ -1,5 +1,12 @@
+import os
 from pathlib import Path
+
+import certifi
 import arxiv
+
+# arxiv downloads via urllib, which on macOS does not use the system trust
+# store. Point urllib at certifi's CA bundle so SSL verification succeeds.
+os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 
 
 def fetch_papers(query: str, count: int, dest_dir: Path) -> list[Path]:
