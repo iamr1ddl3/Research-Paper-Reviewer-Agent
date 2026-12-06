@@ -9,3 +9,7 @@ workspace/artifacts/*.md
 workspace/logs/*
 workspace/checkpoints/*
 .DS_Store
+CLAUDE.md
+.claude/
+wiki/
+raw/
